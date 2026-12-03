@@ -97,7 +97,8 @@ Antigravity runs a command inside a sandbox that cannot write to `.git` and has 
 name the sandbox: it was seen on 2026-11-25 with agy 1.5.17. A command that a rule covers may start outside it, alone
 in its call. The run's playbook
 (`PLAYBOOK.md`) therefore tells it to start each `git` and `gh` command outside the sandbox, alone in its call, and
-which lines the rules cover.
+which lines the rules cover. In a Unity project it does the same for the `unity` commands, since the sandbox cannot
+start the Unity CLI (seen on 2026-12-03), and for `dotnet` where the project allows it.
 
 With no mode set, a run is in Antigravity's Auto mode where the plan has it. There a model of Antigravity's reviews
 each command that asks to leave the sandbox. When the review says no, or fails, Antigravity asks the user, and a

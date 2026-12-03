@@ -17,6 +17,11 @@ chained with another command. Its line is allowed when it is the command with pl
 - Inside double quotes: no `$` and no backtick. Put such text in single quotes, or in a file that the command reads
   (`--body-file`, `-F`).
 
+**Unity.** The sandbox cannot start the Unity CLI ("Access is denied"). In a Unity project, run each `unity` command
+that the Unity playbook names outside the sandbox from the start too, and each `dotnet` command where the project's
+`scriptorium.json` allows `dotnet`. The same line rules hold: alone in its call, and by its name, never by a path or
+with `&`.
+
 Any other line that leaves the sandbox needs an approval that nobody is there to give, and Antigravity ends the run
 at once. So does every other command that you start outside the sandbox: start none.
 
