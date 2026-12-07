@@ -40,14 +40,14 @@ try {
     $named = @($models.complexities.PSObject.Properties | ForEach-Object { $_.Value.models }) | ForEach-Object { ($_ -split '@')[0] }
     Assert-Equal @($named | Where-Object { -not $models.models.$_ }).Count 0 'every model that the list names is in it'
     Assert-Equal (@('low', 'medium', 'high', 'design') | Where-Object { -not $models.complexities.$_ }).Count 0 'the base''s four complexities'
-    # The two windows of the Gemini models, by the ids of `/usage`. Neither is a window of some models (`models`):
-    # both hold every model of the list.
-    Assert-Equal "$(@($models.windows.PSObject.Properties | ForEach-Object { "$($_.Name)=$($_.Value.seconds)/$([bool]$_.Value.keep)/$([bool]$_.Value.models)" }) -join ' ')" 'gemini-5h=18000/False/False gemini-weekly=604800/True/False' 'the 5 hours and the week of the Gemini models'
-    # Each model with the efforts agy has for it (`agy models`, 2026-11-27, a paid plan): joined, the names agy takes
-    # for the models of its Gemini usage group, and no other. A model with no efforts goes by its own name.
+    # The two windows of each usage group, by the ids of `/usage`: the Gemini group's are the account's; the Claude
+    # group's are windows of the Claude models alone, apart from the account's.
+    Assert-Equal "$(@($models.windows.PSObject.Properties | ForEach-Object { "$($_.Name)=$($_.Value.seconds)/$([bool]$_.Value.keep)/$([bool]$_.Value.models)" }) -join ' ')" 'gemini-5h=18000/False/False gemini-weekly=604800/True/False 3p-5h=18000/False/True 3p-weekly=604800/False/True' 'the 5 hours and the week of each group'
+    # Each model with the efforts agy has for it (`agy models`, agy 1.5.25, 2026-12-07, a paid plan): joined, the names
+    # agy takes, and no other. A model with no efforts goes by its own name.
     $bare = @($models.models.PSObject.Properties | Where-Object { -not @($_.Value.efforts).Count } | ForEach-Object { $_.Name })
     $joined = @($models.models.PSObject.Properties | ForEach-Object { $name = $_.Name; if ($bare -contains $name) { $name } else { $_.Value.efforts | ForEach-Object { "$name-$_" } } })
-    Assert-Equal ($joined -join ',') 'gemini-4-neon-low,gemini-4-neon-medium,gemini-4-neon-high,gemini-4-neon-xhigh,gemini-4-carbon-low,gemini-4-carbon-medium,gemini-4-carbon-high,gemini-4-argon-low,gemini-4-argon-medium,gemini-4-argon-high,gemini-4-hydrogen-low,gemini-4-hydrogen-medium,gemini-4-hydrogen-high,gemini-4-hydrogen-xhigh,gemini-pro-orchestrator-neon,gemini-pro-orchestrator,gemini-pro-orchestrator-argon,gemini-3.8-flash-low,gemini-3.8-flash-medium,gemini-3.8-flash-high' 'each model and effort as agy names it'
+    Assert-Equal ($joined -join ',') 'gemini-4-neon-low,gemini-4-neon-medium,gemini-4-neon-high,gemini-4-neon-xhigh,gemini-4-carbon-low,gemini-4-carbon-medium,gemini-4-carbon-high,gemini-4-hydrogen-low,gemini-4-hydrogen-medium,gemini-4-hydrogen-high,gemini-4-hydrogen-xhigh,gemini-pro-orchestrator-neon,gemini-pro-orchestrator,gemini-pro-orchestrator-argon,claude-opus-5-5-low,claude-opus-5-5-medium,claude-opus-5-5-high,claude-sonnet-5-5-low,claude-sonnet-5-5-medium,claude-sonnet-5-5-high' 'each model and effort as agy names it'
     # A model with no efforts says so itself (`[]`: left out, it would get the list's) and has no effort to join.
     Assert-Equal @($bare | Where-Object { -not $models.models.$_.PSObject.Properties['efforts'] -or $models.models.$_.effort }).Count 0 'a model with no efforts has an empty list and no effort'
     $picks = @($models.complexities.PSObject.Properties | ForEach-Object { $_.Value.models }) + @($models.models.PSObject.Properties | Where-Object { $bare -notcontains $_.Name } | ForEach-Object { "$($_.Name)@$($_.Value.effort)" })
