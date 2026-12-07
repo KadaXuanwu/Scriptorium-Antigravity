@@ -53,14 +53,15 @@ set are that provider's.
 | `ReadStep` | The tool a run starts, with its command or its file |
 | `ReadEnd` | Why a run ended: its status, its error, or the action that nobody could approve |
 
-`models.json` holds the models, which one a complexity runs on, and the usage windows: the 5 hours and the week of
-the Gemini usage group, which every model of the list shares. `agy` names a model and its
+`models.json` holds the models, which one a complexity runs on, and the usage windows: a 5 hours and a week for each
+of Antigravity's two usage groups. The Gemini group's are the account's windows. The Claude group's (`3p-5h`,
+`3p-weekly`) hold the Claude models alone, apart from the account's (`"apart": true`): `high` and `design` run on
+Claude Opus 5.5 and go on with Gemini when the Claude group is out, and the other complexities go on with Claude
+Sonnet 5.5 when the Gemini group is out (each window's `after`). `agy` names a model and its
 effort as one model (`agy models` lists them: `gemini-4-hydrogen-high`); the list holds each model with its own
 efforts, so a worker's Config offers the two apart, and a run joins them into `agy`'s name. A model with no efforts
-(`"efforts": []`) runs under its own name. The list is the models of Antigravity's Gemini usage group on a paid plan:
-a free plan has only some of them, and the complexities' own picks are among those. The models of its other usage
-group (other makers' models) are not in the list: they have usage windows of their own, and the base would count
-their runs against the Gemini week. A project whose default provider is this plugin sets its own under
+(`"efforts": []`) runs under its own name. The list is the models that `agy models` lists on a paid plan: a free plan
+has only some of them, and the complexities' own picks are among those. A project whose default provider is this plugin sets its own under
 `complexities` in its `scriptorium.json`. In every other project, an Antigravity worker runs on this file's list.
 
 The week has no pick-up limits: a worker takes a new ticket until the week's stop line, which each account moves on

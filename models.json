@@ -1,24 +1,29 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-12-07",
   "models": {
     "gemini-4-neon": { "title": "Gemini 4 Neon", "effort": "medium", "efforts": ["low", "medium", "high", "xhigh"] },
     "gemini-4-carbon": { "title": "Gemini 4 Carbon", "effort": "medium", "efforts": ["low", "medium", "high"] },
-    "gemini-4-argon": { "title": "Gemini 4 Argon", "effort": "medium", "efforts": ["low", "medium", "high"] },
     "gemini-4-hydrogen": { "title": "Gemini 4 Hydrogen", "effort": "medium", "efforts": ["low", "medium", "high", "xhigh"] },
     "gemini-pro-orchestrator-neon": { "title": "Orchestrator (Neon)", "efforts": [] },
     "gemini-pro-orchestrator": { "title": "Orchestrator (Carbon)", "efforts": [] },
     "gemini-pro-orchestrator-argon": { "title": "Orchestrator (Argon)", "efforts": [] },
-    "gemini-3.8-flash": { "title": "Gemini 3.8 Flash", "effort": "medium", "efforts": ["low", "medium", "high"] }
+    "claude-opus-5-5": { "title": "Claude Opus 5.5", "effort": "high", "efforts": ["low", "medium", "high"] },
+    "claude-sonnet-5-5": { "title": "Claude Sonnet 5.5", "effort": "high", "efforts": ["low", "medium", "high"] }
   },
   "efforts": ["low", "medium", "high", "xhigh"],
   "complexities": {
-    "low": { "models": ["gemini-3.8-flash@high"] },
+    "low": { "models": ["gemini-4-neon@medium"] },
     "medium": { "models": ["gemini-4-hydrogen@medium"] },
-    "high": { "models": ["gemini-4-hydrogen@high"] },
-    "design": { "models": ["gemini-4-hydrogen@xhigh"] }
+    "high": { "models": ["claude-opus-5-5@high"] },
+    "design": { "models": ["claude-opus-5-5@high"] }
   },
   "windows": {
-    "gemini-5h": { "title": "5 hours", "seconds": 18000, "stopAt": 0.98 },
-    "gemini-weekly": { "title": "Week", "seconds": 604800, "keep": true }
+    "gemini-5h": { "title": "5 hours", "seconds": 18000, "stopAt": 0.98, "after": "claude-sonnet-5-5@high" },
+    "gemini-weekly": { "title": "Week", "seconds": 604800, "keep": true },
+    "3p-5h": {
+      "title": "Claude 5 hours", "seconds": 18000, "stopAt": 0.98, "models": "claude-*", "apart": true,
+      "after": { "high": "gemini-4-hydrogen@high", "design": "gemini-4-hydrogen@xhigh" }
+    },
+    "3p-weekly": { "title": "Claude week", "seconds": 604800, "models": "claude-*", "apart": true }
   }
 }
