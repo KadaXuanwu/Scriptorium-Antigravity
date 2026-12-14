@@ -57,7 +57,10 @@ set are that provider's.
 of Antigravity's two usage groups. The Gemini group's are the account's windows. The Claude group's (`3p-5h`,
 `3p-weekly`) hold the Claude models alone, apart from the account's (`"apart": true`): `high` and `design` run on
 Claude Opus 5.5 and go on with Gemini when the Claude group is out, and the other complexities go on with Claude
-Sonnet 5.5 when the Gemini group is out (each window's `after`). `agy` names a model and its
+Sonnet 5.5 when the Gemini group is out (each window's `after`). When `agy` reports "third-party usage limit reached",
+the worker keeps the session and continues on the other group if it has room, or waits for the reset.
+
+`agy` names a model and its
 effort as one model (`agy models` lists them: `gemini-4-hydrogen-high`); the list holds each model with its own
 efforts, so a worker's Config offers the two apart, and a run joins them into `agy`'s name. A model with no efforts
 (`"efforts": []`) runs under its own name. The list is the models that `agy models` lists on a paid plan: a free plan

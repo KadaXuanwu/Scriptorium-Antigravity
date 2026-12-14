@@ -83,7 +83,7 @@ function Get-Refusal($result) {
     if ($text -match 'invalid model') {
         return 'model'
     }
-    if ($text -match 'UNAVAILABLE \(code 503\)|RESOURCE_EXHAUSTED|\(code 429\)|quota reached') {
+    if ($text -match 'UNAVAILABLE \(code 503\)|RESOURCE_EXHAUSTED|\(code 429\)|quota reached|usage limit reached') {
         return 'limit'
     }
     return $(if ([long]$result.usage.total_tokens -gt 0) { '' } else { 'start' })
